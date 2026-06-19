@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FastPe Delivery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="T3.css">
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="logo"><span class="flame-mark">🔥</span> FastPe</div>
+    <nav class="tabs">
+      <button data-cat="comidas" class="active">🍔 Comidas</button>
+      <button data-cat="farmacia">💊 Farmacia</button>
+      <button data-cat="abarrotes">🛒 Abarrotes</button>
+      <button data-cat="hogar">🏠 Hogar</button>
+      <button data-view="payment">💳 Pago</button>
+      <button data-view="orders">📦 Mis pedidos</button>
+    </nav>
+    <div class="topbar-right">
+      <div id="loginArea"></div>
+      <button class="cart-btn" onclick="openCart()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CATALOG VIEW ===== -->
+<div class="view active" id="view-catalog">
+  <div class="hero">
+    <span class="badge" id="heroBadge">Entrega en menos de 30 min</span>
+    <h1 id="heroTitle">FastPe Comidas</h1>
+    <p id="heroSubtitle">Tu comida favorita, rápida y caliente 🚀</p>
+  </div>
+  <div class="cat-strip">
+    <div class="cat-chip active" data-cat="comidas">🍔 Comidas</div>
+    <div class="cat-chip" data-cat="farmacia">💊 Farmacia</div>
+    <div class="cat-chip" data-cat="abarrotes">🛒 Abarrotes</div>
+    <div class="cat-chip" data-cat="hogar">🏠 Hogar</div>
+  </div>
+  <div class="catalog-wrap">
+    <div class="section-title">
+      <h2 id="sectionTitle">Lo más pedido hoy</h2>
+      <span id="availCount"></span>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT VIEW ===== -->
+<div class="view" id="view-payment">
+  <div class="pay-wrap" id="payWrap"></div>
+</div>
+
+<!-- ===== ORDERS VIEW ===== -->
+<div class="view" id="view-orders">
+  <div class="orders-wrap">
+    <div class="search-row">
+      <input type="text" id="orderSearch" placeholder="Buscar pedido por código (ej: FP-1042)">
+      <button onclick="searchOrder()">Buscar</button>
+    </div>
+    <div id="ordersContent"></div>
+  </div>
+</div>
+
+<footer>© 2026 FastPe Delivery — by Hebert.</footer>
+
+<!-- ===== CART DRAWER ===== -->
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><h3>Tu carrito</h3><button onclick="closeCart()">✕</button></div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="addr-field">
+      <label>Dirección de entrega</label>
+      <input type="text" id="addrInput" placeholder="Av. Siempre Viva 742, Lima">
+    </div>
+    <div class="total-row"><span>Total</span><span id="cartTotal">S/ 0.00</span></div>
+    <button class="confirm-btn" id="confirmOrderBtn" onclick="confirmOrder()">Confirmar pedido</button>
+    <div class="inline-msg" id="cartMsg"></div>
+  </div>
+</div>
+
+<!-- ===== LOGIN MODAL ===== -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-box">
+    <div class="flame-mark">👤</div>
+    <h3>Inicia sesión</h3>
+    <p>Debes iniciar sesión para realizar un pedido en FastPe.</p>
+    <input type="text" id="loginName" placeholder="Tu nombre">
+    <input type="email" id="loginEmail" placeholder="tu@correo.com">
+    <button class="pay-btn" onclick="doLogin()">Iniciar sesión</button>
+    <br>
+    <button class="modal-close" onclick="closeModal()">Cancelar</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="T3.js"></script>
+</body>
+</html>
